@@ -1,0 +1,8 @@
+{
+  "title": "DEMONSTRATION ONLY — fictitious PRs",
+  "scope": "src",
+  "items": [
+    {"pr_id": 1, "summary": "Fictitious utility patch", "component": "bin", "objective": "Inspect the patch and document whether tests cover the changed behavior.", "patch_status": "Example only", "prerequisites": "Source checkout", "difficulty": "easy"},
+    {"pr_id": 2, "summary": "Fictitious kernel regression", "component": "kern", "objective": "Try to reproduce the issue in a disposable virtual machine.", "patch_status": "Example only", "prerequisites": "FreeBSD VM", "difficulty": "hard"}
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if session and session.state == 'active' %}<meta http-equiv="refresh" content="30">{% endif %}
+  <title>FreeBSD BugBusting · Worklist</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<header><div class="shell masthead"><a class="brand" href="{{ url_for('index') }}">FreeBSD <span>BugBusting</span></a><a href="ircs://irc.libera.chat:6697/freebsd-bugbusting">Join IRC ↗</a></div></header>
+<main class="shell">
+{% if session %}
+<section class="intro">
+  <div><p class="eyebrow">Session {{ session.id }} · {{ session.scope }}</p><h1>{{ session.title }}</h1>
+  {% if session.starts_at %}<p>{{ session.starts_at }}{% if session.ends_at %} – {{ session.ends_at }}{% endif %}</p>{% endif %}</div>
+  <span class="badge {{ session.state }}">{{ session.state }}</span>
+</section>
+<div class="stats">
+{% for label,key in [('Available','available'),('Claimed','claimed'),('Blocked','blocked'),('Processed','processed'),('Participants','participants')] %}
+<div><span>{{ label }}</span><strong>{{ session.stats[key] }}</strong></div>
+{% endfor %}
+</div>
+{% if session.state == 'active' %}<p class="notice">Claim a PR in <strong>#freebsd-bugbusting</strong> on Libera.Chat. This page refreshes every 30 seconds; use <code>!help</code> in IRC.</p>
+{% elif session.state == 'closed' %}<p class="notice">This session has ended. Outstanding claims have expired; recorded outcomes are preserved.</p>
+{% else %}<p class="notice">Claims open when a coordinator starts the session.</p>{% endif %}
+<nav class="filters" aria-label="Filter worklist">
+{% for f in ['all','available','claimed','blocked','processed'] %}
+<a href="?status={{ f }}" {% if f==status %}aria-current="page"{% endif %}>{{ f|capitalize }}</a>
+{% endfor %}
+</nav>
+<div class="worklist">
+{% for i in items %}
+<article class="item">
+  <div class="item-top"><a class="pr" href="https://bugs.freebsd.org/bugzilla/show_bug.cgi?id={{ i.pr_id }}">PR {{ i.pr_id }} ↗</a><span class="badge {{ i.status }}">{{ i.status }}</span></div>
+  <h2>{{ i.summary }}</h2>
+  <p class="meta">{{ i.component }} · {{ i.difficulty|capitalize }} · {{ i.patch_status }}</p>
+  <p><strong>Objective:</strong> {{ i.objective }}</p>
+  <p class="meta">Prerequisites: {{ i.prerequisites }}</p>
+  {% if i.owner %}<p class="owner">Owner: <strong>{{ i.owner }}</strong></p>{% endif %}
+  {% if i.outcome %}<p class="outcome"><strong>Recorded finding:</strong> {{ i.outcome }}</p>{% endif %}
+  {% if session.state=='active' and i.status=='available' %}<code>!claim {{ i.pr_id }}</code>{% endif %}
+</article>
+{% else %}<p class="notice">No PRs match this filter.</p>{% endfor %}
+</div>
+{% else %}
+<h1>No sessions yet</h1><p class="notice">The worklist will appear here when a coordinator imports a session.</p>
+{% endif %}
+<section class="archives"><h2>Sessions</h2>
+{% for s in history %}<a href="{{ url_for('session_page',sid=s.id) }}"><span>{{ s.title }}</span><span class="meta">{{ s.scope }} · {{ s.state }}</span></a>
+{% else %}<p class="meta">No sessions</p>{% endfor %}
+</section>
+</main>
+<footer class="shell">Read-only coordination worklist · Bugzilla remains the authoritative issue tracker.</footer>
+</body></html>
