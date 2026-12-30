@@ -1,0 +1,414 @@
+{
+  "checked_on": "2026-12-26",
+  "source": "https://bugs.freebsd.org/bugzilla/rest/bug",
+  "qualification": "REST results showed Open and at least one non-obsolete attachment marked as patch. Patch applicability, correctness, and whether a fix already landed were not tested. Recheck before announcement.",
+  "records": [
+    {
+      "pr_id": 192573,
+      "status": "Open",
+      "summary": "Add ps(1) option: Print process start time in seconds since 1970",
+      "component": "bin",
+      "last_change_time": "2025-02-28T22:50:51Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "creation_time": "2025-02-28T22:50:51Z",
+          "summary": "code patch for ps(1)",
+          "bug_id": 192573,
+          "id": 258126,
+          "size": 2178,
+          "is_patch": 1,
+          "is_obsolete": 0
+        }
+      ]
+    },
+    {
+      "pr_id": 221854,
+      "status": "Open",
+      "summary": "makefs: Reject UFS labels that are too long to fit",
+      "component": "bin",
+      "last_change_time": "2025-08-03T10:36:49Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "bug_id": 221854,
+          "summary": "makefs: Reject UFS labels that are too long to fit and add tests",
+          "creation_time": "2025-08-03T10:36:49Z",
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 3921,
+          "id": 262659
+        }
+      ]
+    },
+    {
+      "pr_id": 233988,
+      "status": "Open",
+      "summary": "freebsd-update: Improve progress output on terminals",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:36:17Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "summary": "Initial patch against head/usr.sbin/freebsd-update",
+          "creation_time": "2025-02-28T16:15:11Z",
+          "bug_id": 233988,
+          "id": 258094,
+          "size": 2498,
+          "is_patch": 1,
+          "is_obsolete": 0
+        }
+      ]
+    },
+    {
+      "pr_id": 235538,
+      "status": "Open",
+      "summary": "freebsd-update: Try to avoid failing when network is unavailable",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:34:35Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "bug_id": 235538,
+          "summary": "Add fetch_check_connection function to freebsd-update",
+          "creation_time": "2025-02-28T15:42:07Z",
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 2326,
+          "id": 258090
+        }
+      ]
+    },
+    {
+      "pr_id": 237768,
+      "status": "Open",
+      "summary": "fortune(6): /usr/share/games/fortune is populated, No fortunes found in /usr/share/games/fortune:/usr/local/share/games/fortune.",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:28:38Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "id": 212535,
+          "size": 1896,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "creation_time": "2020-03-19T18:06:38Z",
+          "summary": "Patch to allow the fortune command to look for all fortunes in the fortune directory by default",
+          "bug_id": 237768
+        }
+      ]
+    },
+    {
+      "pr_id": 237873,
+      "status": "Open",
+      "summary": "Inconsistent behavior between the program and its man page bsdgrep(1)",
+      "component": "bin",
+      "last_change_time": "2025-02-28T15:20:30Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "id": 258082,
+          "size": 904,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "creation_time": "2025-02-28T15:18:42Z",
+          "summary": "bsdgrep-fix-manpage.diff",
+          "bug_id": 237873
+        },
+        {
+          "summary": "bsdgrep-fix-program.diff",
+          "creation_time": "2025-02-28T15:20:30Z",
+          "bug_id": 237873,
+          "id": 258083,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 594
+        }
+      ]
+    },
+    {
+      "pr_id": 244561,
+      "status": "Open",
+      "summary": "find -depth skips unreadable directories",
+      "component": "bin",
+      "last_change_time": "2020-10-29T08:22:27Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 751,
+          "id": 212103,
+          "bug_id": 244561,
+          "summary": "Patch for this issue",
+          "creation_time": "2020-03-02T20:18:40Z"
+        }
+      ]
+    },
+    {
+      "pr_id": 251316,
+      "status": "Open",
+      "summary": "freebsd-version: present -v option, to print verbose information",
+      "component": "bin",
+      "last_change_time": "2026-08-08T01:36:02Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "id": 273541,
+          "size": 3269,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "summary": "freebsd-version: present -v option, to print verbose information",
+          "creation_time": "2026-08-08T01:36:02Z",
+          "bug_id": 251316
+        }
+      ]
+    },
+    {
+      "pr_id": 254763,
+      "status": "Open",
+      "summary": "bsdgrep -i is slower than gnugrep",
+      "component": "bin",
+      "last_change_time": "2026-08-03T14:53:29Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "bug_id": 254763,
+          "summary": "patch to libregex to fix slow ignore case matching",
+          "creation_time": "2026-05-26T03:45:38Z",
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 6548,
+          "id": 271159
+        }
+      ]
+    },
+    {
+      "pr_id": 268686,
+      "status": "Open",
+      "summary": "freebsd-update cannot handle spaces in file paths",
+      "component": "bin",
+      "last_change_time": "2025-02-28T13:36:46Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "creation_time": "2025-02-28T13:36:46Z",
+          "summary": "Modifications to freebsd-update to make it work with spaces in the file paths",
+          "bug_id": 268686,
+          "id": 258063,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 11856
+        }
+      ]
+    },
+    {
+      "pr_id": 269025,
+      "status": "Open",
+      "summary": "fortune doesn't honor hushlogin",
+      "component": "bin",
+      "last_change_time": "2026-05-20T04:22:36Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "summary": "dot.profile patch",
+          "creation_time": "2026-05-20T04:21:26Z",
+          "bug_id": 269025,
+          "id": 270924,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 518
+        },
+        {
+          "bug_id": 269025,
+          "creation_time": "2026-05-20T04:22:36Z",
+          "summary": "dot.login patch",
+          "size": 406,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "id": 270925
+        }
+      ]
+    },
+    {
+      "pr_id": 271287,
+      "status": "Open",
+      "summary": "etcupdate silently installs empty files / unhandled error in install_new()",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:28:29Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "creation_time": "2023-05-07T17:40:36Z",
+          "summary": "patch for main branch",
+          "bug_id": 271287,
+          "id": 242040,
+          "size": 462,
+          "is_patch": 1,
+          "is_obsolete": 0
+        },
+        {
+          "bug_id": 271287,
+          "summary": "patch for stable/13 branch",
+          "creation_time": "2023-05-07T17:41:57Z",
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 462,
+          "id": 242041
+        }
+      ]
+    },
+    {
+      "pr_id": 271675,
+      "status": "Open",
+      "summary": "cp: Interrupted system call",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:28:31Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "id": 247739,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 845,
+          "creation_time": "2024-01-18T11:50:32Z",
+          "summary": "patch",
+          "bug_id": 271675
+        }
+      ]
+    },
+    {
+      "pr_id": 273192,
+      "status": "Open",
+      "summary": "Distextract tries to divide by 0",
+      "component": "bin",
+      "last_change_time": "2023-08-22T10:41:28Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "summary": "Patch to prevent floating point exception in distextract",
+          "creation_time": "2023-08-18T03:40:31Z",
+          "bug_id": 273192,
+          "id": 244181,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 971
+        }
+      ]
+    },
+    {
+      "pr_id": 274273,
+      "status": "Open",
+      "summary": "bin/csh: check existence files that not used during build",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:36:19Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "size": 959,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "id": 245443,
+          "bug_id": 274273,
+          "creation_time": "2023-10-05T03:32:57Z",
+          "summary": "patch"
+        }
+      ]
+    },
+    {
+      "pr_id": 280662,
+      "status": "Open",
+      "summary": "The jail command lacks the ability to dump only some jail configurations",
+      "component": "bin",
+      "last_change_time": "2025-03-25T05:51:32Z",
+      "assigned_to": "jail@FreeBSD.org",
+      "patches": [
+        {
+          "summary": "Add the ability to filter jail -e <sep> by jail names",
+          "creation_time": "2024-08-06T15:15:59Z",
+          "bug_id": 280662,
+          "id": 252563,
+          "size": 3705,
+          "is_patch": 1,
+          "is_obsolete": 0
+        }
+      ]
+    },
+    {
+      "pr_id": 283083,
+      "status": "Open",
+      "summary": "System goes broken after update from sources with malloc.conf",
+      "component": "bin",
+      "last_change_time": "2025-11-23T12:35:50Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "bug_id": 283083,
+          "creation_time": "2025-06-06T03:22:55Z",
+          "summary": "patch: add missed include",
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 1485,
+          "id": 261024
+        }
+      ]
+    },
+    {
+      "pr_id": 283662,
+      "status": "Open",
+      "summary": "fwget: Add missing firmware for AMD Pro W6400",
+      "component": "bin",
+      "last_change_time": "2026-02-21T10:34:29Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "id": 256741,
+          "is_patch": 1,
+          "is_obsolete": 0,
+          "size": 667,
+          "creation_time": "2025-01-16T22:39:44Z",
+          "summary": "Add required firmware for AMD Pro W6400",
+          "bug_id": 283662
+        }
+      ]
+    },
+    {
+      "pr_id": 285573,
+      "status": "Open",
+      "summary": "fwget: add firmware for AMD A8-3500M",
+      "component": "bin",
+      "last_change_time": "2025-08-17T15:55:51Z",
+      "assigned_to": "bugs@FreeBSD.org",
+      "patches": [
+        {
+          "creation_time": "2025-03-21T08:55:26Z",
+          "summary": "Add id 0x9641 Sumo",
+          "bug_id": 285573,
+          "id": 258884,
+          "size": 480,
+          "is_obsolete": 0,
+          "is_patch": 1
+        }
+      ]
+    },
+    {
+      "pr_id": 300904,
+      "status": "Open",
+      "summary": "usr.sbin/inetd build without INET6, error uninitialized nbuf2",
+      "component": "bin",
+      "last_change_time": "2026-11-26T18:31:39Z",
+      "assigned_to": "bugmeister@FreeBSD.org",
+      "patches": [
+        {
+          "id": 277454,
+          "is_obsolete": 0,
+          "is_patch": 1,
+          "size": 1280,
+          "summary": "placing nbuf2, netid2 with the associated rpcb_unset(), rpcb_set() calls in the #ifdef INET6 in usr.sbin/inetd/inetd.c",
+          "creation_time": "2026-11-19T11:57:35Z",
+          "bug_id": 300904
+        }
+      ]
+    }
+  ]
+}

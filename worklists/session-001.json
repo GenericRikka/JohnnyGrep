@@ -1,0 +1,186 @@
+{
+  "title": "BugBusting #1 — src patch triage (draft)",
+  "scope": "src / bin",
+  "items": [
+    {
+      "pr_id": 192573,
+      "summary": "Add ps(1) option: Print process start time in seconds since 1970",
+      "component": "bin",
+      "objective": "Check whether an existing ps output field already supplies epoch start time; build the proposed ps change and compare sstart against the process start timestamp, including the header and man page.",
+      "patch_status": "Attachment #258126 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD src checkout and userland build",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 221854,
+      "summary": "makefs: Reject UFS labels that are too long to fit",
+      "component": "bin",
+      "objective": "Run the proposed makefs tests and check the boundary at the maximum UFS label length; verify an overlong label fails rather than silently truncates.",
+      "patch_status": "Attachment #262659 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD src checkout; temporary filesystem images",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 233988,
+      "summary": "freebsd-update: Improve progress output on terminals",
+      "component": "bin",
+      "objective": "Compare current terminal and redirected freebsd-update progress output with the proposal; review tty and verbosity branches and test with a mock fetch workload.",
+      "patch_status": "Attachment #258094 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM; disposable test environment",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 235538,
+      "summary": "freebsd-update: Try to avoid failing when network is unavailable",
+      "component": "bin",
+      "objective": "Review the proposed connectivity check against current freebsd-update and phttpget; simulate a short outage in a disposable VM and document whether fetch can resume safely.",
+      "patch_status": "Attachment #258090 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM with controlled network connectivity",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 237768,
+      "summary": "fortune(6): /usr/share/games/fortune is populated, No fortunes found in /usr/share/games/fortune:/usr/local/share/games/fortune.",
+      "component": "bin",
+      "objective": "Reproduce no-argument fortune behavior when one directory is populated and the other is missing or empty; check whether current path handling already fixes this and test the patch if needed.",
+      "patch_status": "Attachment #212535 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM or jail with fortune installed",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 237873,
+      "summary": "Inconsistent behavior between the program and its man page bsdgrep(1)",
+      "component": "bin",
+      "objective": "Create a temporary tree with file and directory symlinks; compare grep -r/-R and -O/-p/-S behavior against the manual and evaluate the two competing patches.",
+      "patch_status": "Attachment #258082, #258083 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM or host; temporary files",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 244561,
+      "summary": "find -depth skips unreadable directories",
+      "component": "bin",
+      "objective": "As an unprivileged user, test find with and without -depth on an unreadable directory; compare output and exit status, then evaluate the patch against current source.",
+      "patch_status": "Attachment #212103 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM or host; non-root account",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 251316,
+      "summary": "freebsd-version: present -v option, to print verbose information",
+      "component": "bin",
+      "objective": "Review the updated -v freebsd-version proposal; check whether default output stays unchanged and compare verbose userland/kernel output on a host and in a jail.",
+      "patch_status": "Attachment #273541 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD host or VM; optional jail",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 254763,
+      "summary": "bsdgrep -i is slower than gnugrep",
+      "component": "bin",
+      "objective": "Re-run the supplied grep performance workload in a disposable environment, compare output correctness and timings before/after the libregex patch, and inspect the reported OICHAR concern.",
+      "patch_status": "Attachment #271159 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM with source checkout and benchmark data",
+      "difficulty": "hard"
+    },
+    {
+      "pr_id": 268686,
+      "summary": "freebsd-update cannot handle spaces in file paths",
+      "component": "bin",
+      "objective": "Exercise freebsd-update argument parsing with whitespace in -b, -d and -f paths using an isolated VM and a non-destructive invocation; review quoting changes, avoiding any production update.",
+      "patch_status": "Attachment #258063 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "Disposable FreeBSD VM; temporary paths with spaces",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 269025,
+      "summary": "fortune doesn't honor hushlogin",
+      "component": "bin",
+      "objective": "Inspect current skeleton login files; test shell login with and without .hushlogin and compare behavior to both proposed changes.",
+      "patch_status": "Attachment #270924, #270925 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM or disposable user accounts; sh and csh",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 271287,
+      "summary": "etcupdate silently installs empty files / unhandled error in install_new()",
+      "component": "bin",
+      "objective": "Review current install_new() error handling and simulate cp failure against a temporary etcupdate destination; verify explicit error reporting without touching the live /etc.",
+      "patch_status": "Attachment #242040, #242041 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "Disposable FreeBSD VM and test tree",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 271675,
+      "summary": "cp: Interrupted system call",
+      "component": "bin",
+      "objective": "Investigate the reported EINTR during cp over sshfs/FUSE; review existing EINTR handling and attach a reproducible trace or describe the missing reproduction inputs.",
+      "patch_status": "Attachment #247739 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM with FUSE/sshfs; tracing tools",
+      "difficulty": "hard"
+    },
+    {
+      "pr_id": 273192,
+      "summary": "Distextract tries to divide by 0",
+      "component": "bin",
+      "objective": "Inspect distextract progress calculation and reproduce the zero-length input case with a controlled test; verify the patch avoids division by zero and preserves normal progress.",
+      "patch_status": "Attachment #244181 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD src checkout and disposable test archives/VM",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 274273,
+      "summary": "bin/csh: check existence files that not used during build",
+      "component": "bin",
+      "objective": "Check current csh build dependencies for platform-specific unused headers; verify whether the proposed changes are still necessary and run a focused csh build.",
+      "patch_status": "Attachment #245443 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD src checkout; userland build",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 280662,
+      "summary": "The jail command lacks the ability to dump only some jail configurations",
+      "component": "bin",
+      "objective": "Review the jail -e filtering proposal against the later wildcard-jail feedback; test named, wildcard and nonexistent jail selections with temporary jail.conf input.",
+      "patch_status": "Attachment #252563 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD VM and sample jail.conf; no production jails",
+      "difficulty": "medium"
+    },
+    {
+      "pr_id": 283083,
+      "summary": "System goes broken after update from sources with malloc.conf",
+      "component": "bin",
+      "objective": "On a disposable supported stable/14 VM, inspect whether the old jemalloc include issue persists with malloc.conf configured; review the branch-specific patch, without rebuilding a live host.",
+      "patch_status": "Attachment #261024 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "Disposable FreeBSD stable/14 VM; source checkout",
+      "difficulty": "hard"
+    },
+    {
+      "pr_id": 283662,
+      "summary": "fwget: Add missing firmware for AMD Pro W6400",
+      "component": "bin",
+      "objective": "Compare the W6400 firmware PCI mapping and package list in the attachment against current fwget tables and the supplied dmesg; request hardware validation only if needed.",
+      "patch_status": "Attachment #256741 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "Source checkout; AMD Pro W6400 optional for hardware test",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 285573,
+      "summary": "fwget: add firmware for AMD A8-3500M",
+      "component": "bin",
+      "objective": "Compare PCI ID 0x9641 and the proposed Sumo firmware mapping against current fwget tables and package availability; note whether hardware verification is still needed.",
+      "patch_status": "Attachment #258884 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "Source checkout; AMD A8-3500M optional",
+      "difficulty": "easy"
+    },
+    {
+      "pr_id": 300904,
+      "summary": "usr.sbin/inetd build without INET6, error uninitialized nbuf2",
+      "component": "bin",
+      "objective": "Inspect the IPv6-conditional inetd paths, including nbuf2 and netid2; attempt a focused WITHOUT_INET6 build on an affected branch and review/test the proposed conditional changes.",
+      "patch_status": "Attachment #277454 marked patch, non-obsolete; applicability untested",
+      "prerequisites": "FreeBSD src checkout and WITHOUT_INET6 build environment",
+      "difficulty": "hard"
+    }
+  ]
+}
