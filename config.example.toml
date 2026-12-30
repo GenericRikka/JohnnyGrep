@@ -1,0 +1,15 @@
+database = "bugbusting.sqlite"
+
+[irc]
+host = "irc.libera.chat"
+port = 6697
+nick = "BugBuster"
+account = "BugBuster"
+channel = "#freebsd-bugbusting"
+coordinators = ["GenericRikka"]
+password_env = "BUGBUSTING_IRC_PASSWORD"
+
+[web]
+host = "127.0.0.1"
+port = 8080
+public_url = "http://127.0.0.1:8080/"
