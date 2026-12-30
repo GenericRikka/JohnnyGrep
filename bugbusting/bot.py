@@ -107,6 +107,7 @@ class IRCBot:
         def welcome(connection,event):
             if not authenticated:
                 connection.disconnect("SASL required"); return
+            connection.send_raw(f"MODE {connection.get_nickname()} +B")
             connection.cap("REQ","account-tag")
         def capabilities(connection,event):
             nonlocal join_requested
@@ -144,7 +145,7 @@ class IRCBot:
             conn.add_global_handler(name,callback)
         try:
             conn.connect(c["host"],c["port"],c["nick"],password=password,
-                         sasl_login=c["account"],username=c["nick"],ircname="FreeBSD BugBusting coordination",connect_factory=factory)
+                         sasl_login=c["account"],username=c["nick"],ircname="FreeBSD BugBusting bot; operator: GenericRikka",connect_factory=factory)
             while conn.is_connected():
                 reactor.process_once(timeout=0.25)
                 t=time.monotonic()
@@ -156,7 +157,7 @@ class IRCBot:
                     conn.send_raw("PING :bugbusting"); ping_time=t
                 if outgoing and t>=next_send:
                     target,reply=outgoing.popleft()
-                    conn.privmsg(target,reply); next_send=t+1.5
+                    conn.privmsg(target,reply); next_send=t+2.1
         finally:
             if conn.is_connected(): conn.disconnect("Stopping")
         return time.monotonic()-start
