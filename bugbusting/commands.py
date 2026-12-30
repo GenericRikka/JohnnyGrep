@@ -1,4 +1,6 @@
 """Shared command parser: authenticated identities only, never nicknames."""
+import logging
+import sqlite3
 from .database import DomainError, normalize_account
 
 HELP = "!help | !worklist | !pr ID | !next | !claim ID | !release ID | !mine | !block ID reason | !done ID summary | !stats"
@@ -17,6 +19,9 @@ class CommandHandler:
             return self._handle(text,account)
         except DomainError as exc:
             return f"Error: {exc}"
+        except sqlite3.Error:
+            logging.getLogger(__name__).exception("Database operation failed")
+            return "Error: database temporarily unavailable; please retry."
 
     def _handle(self,text,account):
         if not isinstance(text,str) or len(text)>1200:

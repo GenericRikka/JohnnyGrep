@@ -35,3 +35,10 @@ def test_command_validation(handler):
     assert handler.handle("!worklist",None)=="https://example.test/worklist"
     handler.handle("!claim 123","alice")
     assert "123" in handler.handle("!mine","alice")
+
+def test_database_failure_is_not_success(handler,monkeypatch):
+    import sqlite3
+    def fail(*args): raise sqlite3.OperationalError("database is locked")
+    monkeypatch.setattr(handler.store,"claim",fail)
+    assert handler.handle("!claim 123","alice").startswith("Error:")
+    assert handler.store.snapshot()["items"][0]["status"]=="available"

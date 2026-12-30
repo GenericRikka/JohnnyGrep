@@ -88,6 +88,7 @@ class IRCBot:
         start=time.monotonic()
         authenticated=False
         joined=False
+        join_requested=False
         last_activity=start
         ping_time=None
         outgoing=deque(maxlen=50)
@@ -108,15 +109,24 @@ class IRCBot:
                 connection.disconnect("SASL required"); return
             connection.cap("REQ","account-tag")
         def capabilities(connection,event):
-            nonlocal joined
+            nonlocal join_requested
             if len(event.arguments)<2: return
             gate.update(event.arguments[0],event.arguments[-1])
-            if authenticated and gate.enabled and not joined:
-                connection.join(c["channel"]); joined=True
+            if authenticated and gate.enabled and not join_requested:
+                connection.join(c["channel"]); join_requested=True
             if joined and not gate.enabled:
                 connection.disconnect("Required account-tag capability lost")
             elif event.arguments[0]=="NAK" and "account-tag" in event.arguments[-1].split():
                 connection.disconnect("Required account-tag capability refused")
+        def membership(connection,event):
+            nonlocal joined
+            if not event.target or event.target.lower()!=c["channel"].lower(): return
+            self_nick=connection.get_nickname().lower()
+            if event.type=="join" and event.source and event.source.nick.lower()==self_nick:
+                joined=True
+            elif (event.type=="part" and event.source and event.source.nick.lower()==self_nick) or (event.type=="kick" and event.arguments and event.arguments[0].lower()==self_nick):
+                joined=False
+                connection.disconnect("Lost configured channel")
         def message(connection,event):
             if not joined or not gate.enabled or not event.arguments or not event.arguments[0].startswith("!"):
                 return
@@ -130,7 +140,7 @@ class IRCBot:
                 if len(recent)>500: recent.clear()
             result=route_command(self.handler,gate,event,c["channel"],connection.get_nickname())
             if result: outgoing.append(result)
-        for name,callback in (("all_raw_messages",activity),("saslsuccess",success),("login_failed",failure),("nicknameinuse",failure),("welcome",welcome),("cap",capabilities),("pubmsg",message),("privmsg",message)):
+        for name,callback in (("all_raw_messages",activity),("saslsuccess",success),("login_failed",failure),("nicknameinuse",failure),("welcome",welcome),("cap",capabilities),("join",membership),("part",membership),("kick",membership),("pubmsg",message),("privmsg",message)):
             conn.add_global_handler(name,callback)
         try:
             conn.connect(c["host"],c["port"],c["nick"],password=password,
