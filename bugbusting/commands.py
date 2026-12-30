@@ -14,16 +14,16 @@ class CommandHandler:
         self.coordinators={normalize_account(a) for a in coordinators}
         self.worklist_url=worklist_url
 
-    def handle(self,text,account):
+    def handle(self,text,account,nick=None):
         try:
-            return self._handle(text,account)
+            return self._handle(text,account,nick)
         except DomainError as exc:
             return f"Error: {exc}"
         except sqlite3.Error:
             logging.getLogger(__name__).exception("Database operation failed")
             return "Error: database temporarily unavailable; please retry."
 
-    def _handle(self,text,account):
+    def _handle(self,text,account,nick=None):
         if not isinstance(text,str) or len(text)>1200:
             raise DomainError("Command too long")
         words=text.strip().split(maxsplit=2)
@@ -48,7 +48,7 @@ class CommandHandler:
             if cmd=="!open":
                 self.store.open(pr,account); return f"Session {pr} opened."
             if cmd=="!claim":
-                self.store.claim(pr,account); return f"PR {pr} claimed by {account}."
+                self.store.claim(pr,account,nick); return f"PR {pr} claimed by {account}."
             if cmd in ("!release","!force-release"):
                 self.store.release(pr,account,force=cmd=="!force-release"); return f"PR {pr} released by {account}."
             if cmd=="!block":

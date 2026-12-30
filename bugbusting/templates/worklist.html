@@ -3,26 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if session and session.state == 'active' %}<meta http-equiv="refresh" content="30">{% endif %}
+  <noscript><meta http-equiv="refresh" content="10"></noscript>
   <title>FreeBSD BugBusting · Worklist</title>
   <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <script defer src="{{ url_for('static',filename='worklist.js') }}"></script>
 </head>
 <body>
 <header><div class="shell masthead"><a class="brand" href="{{ url_for('index') }}">FreeBSD <span>BugBusting</span></a><a href="ircs://irc.libera.chat:6697/freebsd-bugbusting">Join IRC ↗</a></div></header>
-<main class="shell">
+<main class="shell" id="live-worklist"
+      data-api="{{ url_for('api', session=session.id) if archive and session else url_for('api') }}"
+      data-revision="{{ session.revision if session else '' }}">
+<p class="notice" id="refresh-error" hidden>Live updates unavailable. Retrying…</p>
 {% if session %}
 <section class="intro">
   <div><p class="eyebrow">Session {{ session.id }} · {{ session.scope }}</p><h1>{{ session.title }}</h1>
   {% if session.starts_at %}<p>{{ session.starts_at }}{% if session.ends_at %} – {{ session.ends_at }}{% endif %}</p>{% endif %}</div>
-  <span class="badge {{ session.state }}">{{ session.state }}</span>
+  <span class="badge {{ session.state }}">{{ 'open' if session.state == 'active' else session.state }}</span>
 </section>
 <div class="stats">
 {% for label,key in [('Available','available'),('Claimed','claimed'),('Blocked','blocked'),('Processed','processed'),('Participants','participants')] %}
 <div><span>{{ label }}</span><strong>{{ session.stats[key] }}</strong></div>
 {% endfor %}
 </div>
-{% if session.state == 'active' %}<p class="notice">Claim a PR in <strong>#freebsd-bugbusting</strong> on Libera.Chat. This page refreshes every 30 seconds; use <code>!help</code> in IRC.</p>
+{% if session.state == 'active' %}<p class="notice">Claim a PR in <strong>#freebsd-bugbusting</strong> on Libera.Chat. This page updates automatically; use <code>!help</code> in IRC.</p>
 {% elif session.state == 'closed' %}<p class="notice">This session has ended. Outstanding claims have expired; recorded outcomes are preserved.</p>
+{% elif session.starts_at %}
+<p class="notice">Scheduled start: <time datetime="{{ session.starts_at }}">{{ session.starts_at }}</time>.
+   <strong id="countdown" data-start="{{ session.starts_at }}">Waiting for scheduled start.</strong></p>
 {% else %}<p class="notice">Claims open when a coordinator starts the session.</p>{% endif %}
 <nav class="filters" aria-label="Filter worklist">
 {% for f in ['all','available','claimed','blocked','processed'] %}
@@ -37,7 +44,9 @@
   <p class="meta">{{ i.component }} · {{ i.difficulty|capitalize }} · {{ i.patch_status }}</p>
   <p><strong>Objective:</strong> {{ i.objective }}</p>
   <p class="meta">Prerequisites: {{ i.prerequisites }}</p>
-  {% if i.owner %}<p class="owner">Owner: <strong>{{ i.owner }}</strong></p>{% endif %}
+  {% if i.owner %}<p class="owner">{{ 'Claimed by' if i.status in ['claimed','blocked'] else 'Processed by' }}:
+  <strong>{{ i.owner_nick or i.owner }}</strong>{% if i.owner_nick and i.owner_nick|lower != i.owner %} <span class="meta">(account: {{ i.owner }})</span>{% endif %}
+  {% if i.status in ['claimed','blocked'] %} · Contact via IRC to coordinate.{% endif %}</p>{% endif %}
   {% if i.outcome %}<p class="outcome"><strong>Recorded finding:</strong> {{ i.outcome }}</p>{% endif %}
   {% if session.state=='active' and i.status=='available' %}<code>!claim {{ i.pr_id }}</code>{% endif %}
 </article>
@@ -47,7 +56,7 @@
 <h1>No sessions yet</h1><p class="notice">The worklist will appear here when a coordinator imports a session.</p>
 {% endif %}
 <section class="archives"><h2>Sessions</h2>
-{% for s in history %}<a href="{{ url_for('session_page',sid=s.id) }}"><span>{{ s.title }}</span><span class="meta">{{ s.scope }} · {{ s.state }}</span></a>
+{% for s in history %}<a href="{{ url_for('session_page',sid=s.id) }}"><span>{{ s.title }}</span><span class="meta">{{ s.scope }} · {{ 'open' if s.state == 'active' else s.state }}</span></a>
 {% else %}<p class="meta">No sessions</p>{% endfor %}
 </section>
 </main>

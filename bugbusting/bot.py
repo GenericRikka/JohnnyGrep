@@ -3,6 +3,7 @@ import logging
 import os
 import random
 import socket
+import sqlite3
 import ssl
 import time
 from collections import deque
@@ -41,7 +42,7 @@ def route_command(handler,gate,event,channel,botnick):
     if event.type=="privmsg" and event.target.lower()!=botnick.lower(): return None
     text=event.arguments[0]
     if not text.startswith("!"): return None
-    reply=handler.handle(text,gate.account(event))
+    reply=handler.handle(text,gate.account(event),event.source.nick)
     cmd=text.split(maxsplit=1)[0].lower()
     target=channel if cmd in MUTATIONS and not reply.startswith("Error:") else event.source.nick
     return target,safe_reply(reply,target)
@@ -93,6 +94,7 @@ class IRCBot:
         ping_time=None
         outgoing=deque(maxlen=50)
         next_send=0.0
+        next_schedule=0.0
         recent={}
         def activity(connection,event):
             nonlocal last_activity,ping_time
@@ -155,6 +157,15 @@ class IRCBot:
                     conn.disconnect("Ping timed out"); break
                 if ping_time is None and t-last_activity>120:
                     conn.send_raw("PING :bugbusting"); ping_time=t
+                if joined and gate.enabled and t >= next_schedule:
+                    next_schedule = t + 2
+                    try:
+                        sid = self.handler.store.open_due()
+                    except sqlite3.Error:
+                        log.exception("Unable to check scheduled session")
+                    else:
+                        if sid is not None:
+                            outgoing.append((c["channel"], f"Session {sid} opened automatically. Claims are now available!"))
                 if outgoing and t>=next_send:
                     target,reply=outgoing.popleft()
                     conn.privmsg(target,reply); next_send=t+2.1

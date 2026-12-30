@@ -1,4 +1,6 @@
 """Read-only public worklist. Mutations are intentionally IRC/CLI only."""
+import hashlib
+import json
 from flask import Flask, abort, jsonify, render_template, request
 from .database import DomainError
 
@@ -11,8 +13,17 @@ def create_app(store):
             if sid is not None: abort(404)
             return None
 
+    def public_snapshot(data):
+        if data is None:
+            return None
+        result={k:v for k,v in data.items() if k != "events"}
+        result["revision"]=hashlib.sha256(
+            json.dumps(result,sort_keys=True,ensure_ascii=False).encode()
+        ).hexdigest()
+        return result
+
     def page(sid=None):
-        data=snapshot(sid)
+        data=public_snapshot(snapshot(sid))
         status=request.args.get("status","all")
         if status not in {"all","available","claimed","blocked","processed"}: status="all"
         items=[i for i in data["items"] if status=="all" or i["status"]==status] if data else []
@@ -27,9 +38,8 @@ def create_app(store):
         if sid is not None:
             if not sid.isascii() or not sid.isdigit() or len(sid)>10: abort(400)
             sid=int(sid)
-        result=snapshot(sid)
+        result=public_snapshot(snapshot(sid))
         if result is None: return jsonify(error="No sessions"),404
-        result.pop("events")  # Full audit history is available via the local export.
         return jsonify(result)
 
     @app.after_request
@@ -37,7 +47,7 @@ def create_app(store):
         response.headers["Cache-Control"]="no-store"
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="no-referrer"
-        response.headers["Content-Security-Policy"]="default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        response.headers["Content-Security-Policy"]="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
         return response
 
     return app

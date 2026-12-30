@@ -63,10 +63,25 @@ during development.
 
 Read-only queries are sent as private replies. Successful state changes are
 announced briefly in the configured channel. Claim ownership is keyed by
-authenticated IRC account, not by nickname. One session is active at a time.
+authenticated IRC account, not by nickname. The dashboard displays the nick
+used when claiming (falling back to the account for older claims); a nick may
+change later. One session is active at a time.
 Session items are manually curated and imported using the JSON structure in
-`worklists/example.json`. Scheduled UTC times are descriptive; opening and
-closing remain coordinator actions. Blockers/outcomes and account names are
+`worklists/example.json`. Scheduled starts open automatically when the bot is connected and joined.
+Times must include a UTC offset; storage is normalized to UTC. For an existing
+planned session, set or change the schedule with:
+
+```sh
+bugbusting schedule 1 --start 2027-01-16T19:00:00+01:00 --end 2027-01-16T22:00:00+01:00
+```
+
+Omit `--end` if no end time is specified. The end time prevents a missed
+session from automatically opening after its window; it does not automatically
+close the session. A coordinator still closes it with `!close` and may open a
+planned session manually with `!open`. If another session is active, automatic
+opening waits until the active session closes (unless the planned window has
+already ended). If the bot is offline at the scheduled time, it opens a still
+eligible session on reconnect. Unscheduled sessions require manual opening. Blockers/outcomes and account names are
 public; avoid entering private information. The audit export preserves all
 state transitions, including released and expired claims.
 
@@ -87,8 +102,9 @@ gunicorn --bind 127.0.0.1:8080 'bugbusting.web:wsgi_app()'
 ```
 
 Reverse proxy through Apache or nginx with HTTPS. Do not expose the database,
-config, or secret directory. Public HTTP is read-only. Worklist refreshes
-every 30 seconds while active. Set the public URL appropriately in config.
+config, or secret directory. Public HTTP is read-only. The page checks for updates every five seconds, including while planned,
+and shows a one-second countdown before a scheduled start. The page reloads
+only when the public snapshot changes. The API remains read-only. Set the public URL appropriately in config.
 
 ## Reporting
 

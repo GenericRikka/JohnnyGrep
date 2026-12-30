@@ -43,6 +43,10 @@ def main(argv=None):
     imp=sub.add_parser("import"); imp.add_argument("file")
     exp=sub.add_parser("export"); exp.add_argument("session_id",type=int)
     sub.add_parser("list")
+    schedule=sub.add_parser("schedule")
+    schedule.add_argument("session_id",type=int)
+    schedule.add_argument("--start",required=True)
+    schedule.add_argument("--end")
     sub.add_parser("bot")
     sub.add_parser("web")
     args=parser.parse_args(argv)
@@ -53,6 +57,9 @@ def main(argv=None):
             with open(args.file,encoding="utf-8") as file: print(store.import_session(json.load(file)))
         elif args.command=="export":
             print(json.dumps(store.snapshot(args.session_id),ensure_ascii=False,indent=2))
+        elif args.command=="schedule":
+            store.schedule(args.session_id,args.start,args.end)
+            print(f"Session {args.session_id} scheduled.")
         elif args.command=="list":
             print(json.dumps(store.history(),ensure_ascii=False,indent=2))
         elif args.command=="bot":
