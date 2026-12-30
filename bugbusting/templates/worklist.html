@@ -45,8 +45,8 @@
   <p><strong>Objective:</strong> {{ i.objective }}</p>
   <p class="meta">Prerequisites: {{ i.prerequisites }}</p>
   {% if i.owner %}<p class="owner">{{ 'Claimed by' if i.status in ['claimed','blocked'] else 'Processed by' }}:
-  <strong>{{ i.owner_nick or i.owner }}</strong>{% if i.owner_nick and i.owner_nick|lower != i.owner %} <span class="meta">(account: {{ i.owner }})</span>{% endif %}
-  {% if i.status in ['claimed','blocked'] %} · Contact via IRC to coordinate.{% endif %}</p>{% endif %}
+  <strong>{{ i.owner_nick or i.owner }}</strong>{% if i.owner_kind == 'name' %} <span class="meta">(offline participant)</span>{% elif i.owner_nick and i.owner_nick|lower != i.owner %} <span class="meta">(account: {{ i.owner }})</span>{% endif %}
+  {% if i.status in ['claimed','blocked'] %} · {{ 'Contact a coordinator to collaborate.' if i.owner_kind == 'name' else 'Contact via IRC to coordinate.' }}{% endif %}</p>{% endif %}
   {% if i.outcome %}<p class="outcome"><strong>Recorded finding:</strong> {{ i.outcome }}</p>{% endif %}
   {% if session.state=='active' and i.status=='available' %}<code>!claim {{ i.pr_id }}</code>{% endif %}
 </article>

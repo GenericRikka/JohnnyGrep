@@ -6,7 +6,9 @@ port = 6697
 nick = "BugBuster"
 account = "BugBuster"
 channel = "#freebsd-bugbusting"
-coordinators = ["GenericRikka"]
+# Authenticated Libera.Chat accounts, not display nicknames.
+operators = ["GenericRikka"]
+# Legacy coordinators are also accepted (combined with operators).
 password_env = "BUGBUSTING_IRC_PASSWORD"
 
 [web]

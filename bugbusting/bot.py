@@ -9,7 +9,7 @@ import time
 from collections import deque
 from irc.client import Reactor, ServerConnectionError
 from .database import DomainError, normalize_account
-from .commands import MUTATIONS, CommandHandler
+from .commands import MUTATIONS, CommandHandler, operator_accounts
 
 log=logging.getLogger(__name__)
 
@@ -174,4 +174,4 @@ class IRCBot:
         return time.monotonic()-start
 
 def run_bot(config,store):
-    IRCBot(config["irc"],CommandHandler(store,config["irc"]["coordinators"],config["web"]["public_url"])).run()
+    IRCBot(config["irc"],CommandHandler(store,operator_accounts(config["irc"]),config["web"]["public_url"])).run()

@@ -6,7 +6,8 @@ from pathlib import Path
 import sys
 import tomllib
 from urllib.parse import urlsplit
-from .database import Store,DomainError,normalize_account
+from .database import Store,DomainError
+from .commands import operator_accounts
 
 DEFAULT={"database":"bugbusting.sqlite","web":{"host":"127.0.0.1","port":8080,"public_url":"http://127.0.0.1:8080/"}}
 
@@ -30,8 +31,7 @@ def validate_irc(config):
             raise DomainError(f"Invalid IRC setting: {k}")
     if not c["channel"].startswith("#") or "," in c["channel"]: raise DomainError("Configure one IRC channel")
     if type(c.get("port")) is not int or not 1<=c["port"]<=65535: raise DomainError("Invalid IRC port")
-    if not isinstance(c.get("coordinators"),list) or not c["coordinators"]: raise DomainError("At least one coordinator is required")
-    for a in c["coordinators"]: normalize_account(a)
+    operator_accounts(c)
     u=urlsplit(config["web"]["public_url"])
     if u.scheme not in ("http","https") or not u.netloc: raise DomainError("Invalid public worklist URL")
 
