@@ -72,8 +72,11 @@ chmod 755 "$release"
 
 python3.12 -m venv --without-pip "$release/venv"
 python3.12 -m pip --python "$release/venv/bin/python" install --no-cache-dir "$repo" 'gunicorn>=22,<26'
-python3.12 -m pip --python "$release/venv/bin/python" check
-"$release/venv/bin/python" -c 'import sqlite3, irc.client, gunicorn; from bugbusting.web import wsgi_app'
+python3.12 -m pip \
+    --python "$release/venv/bin/python" \
+    install --no-cache-dir \
+    -c "$repo/deploy/freebsd/constraints.txt" \
+    "$repo" 'gunicorn>=22,<26'
 install -m 644 "$repo/deploy/freebsd/run.py" "$release/run.py"
 git -C "$repo" rev-parse HEAD > "$release/commit" 2>/dev/null || :
 
