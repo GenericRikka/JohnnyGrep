@@ -175,6 +175,87 @@ config, or secret directory. Public HTTP is read-only. The page checks for updat
 and shows a one-second countdown before a scheduled start. The page reloads
 only when the public snapshot changes. The API remains read-only. Set the public URL appropriately in config.
 
+### Native FreeBSD service installation
+
+Run as root inside a FreeBSD host or jail. The checkout and installed code
+should be root-owned. The scripts use Python 3.12 from pkg and install the
+application and Gunicorn in an isolated virtual environment.
+
+```sh
+pkg install git-lite
+mkdir -p /usr/local/src
+git clone https://github.com/GenericRikka/JohnnyGrep.git /usr/local/src/JohnnyGrep
+cd /usr/local/src/JohnnyGrep
+sh install.sh
+```
+
+Edit `/usr/local/etc/johnnygrep/config.toml` and place the IRC account's
+password alone in `/usr/local/etc/johnnygrep/irc-password` (mode 0640,
+root:johnnygrep). The default database is
+`/var/db/johnnygrep/production.sqlite`. Restore an existing SQLite backup
+while both services are stopped, and give the file ownership
+`johnnygrep:johnnygrep` and mode 0600. The services share this database.
+Do not import the fictional example into production.
+
+Set the web host to the private jail IP (or 127.0.0.1 for a proxy running
+in the same jail), and set the public URL to the HTTPS reverse proxy URL.
+The web service uses one Gunicorn worker with two threads. The bot and
+web service run as the unprivileged johnnygrep user, supervised by
+FreeBSD daemon(8). They log to syslog.
+
+```sh
+sysrc johnnygrep_web_enable=YES johnnygrep_bot_enable=YES
+service johnnygrep_web start
+service johnnygrep_bot start
+service johnnygrep_web status
+service johnnygrep_bot status
+```
+
+On minimal pkgbase jails without sysrc, use the jail host's
+`sysrc -f /path/to/jail/etc/rc.conf` instead, or set both variables in
+the jail's `/etc/rc.conf`. Start the services after configuring the
+account, password and database. Stop any previous instance of the same
+IRC bot before starting the new one.
+
+Run administrative commands as the service account to preserve database
+ownership, for example on the host inside the jail:
+
+```sh
+su -m johnnygrep -c '/usr/local/libexec/johnnygrep/current/venv/bin/bugbusting --config /usr/local/etc/johnnygrep/config.toml list'
+```
+
+On FreeBSD, root can use `su -m` with the calling shell even though the
+service account has a nologin shell.
+
+To update:
+
+```sh
+cd /usr/local/src/JohnnyGrep
+sh update.sh
+```
+
+The update fast-forwards the current Git branch, builds and checks a
+fresh environment, stops running services, takes an SQLite backup under
+`/var/backups/johnnygrep`, and restarts the services that were running.
+Configuration, passwords and database files live outside Git. The
+previous installed release is retained under
+`/usr/local/libexec/johnnygrep/releases/`; older releases can be removed
+manually after verification. If a new release fails after activation,
+stop both services and inspect syslog before restarting or rolling back.
+A rollback across a database schema change may require the saved database
+backup. Avoid restoring an old database over newly recorded session work.
+
+To remove the services and installed Python environments:
+
+```sh
+cd /usr/local/src/JohnnyGrep
+sh deinstall.sh
+```
+
+This preserves the checkout, configuration, secret, database, backups,
+service account and system packages. On minimal jails without sysrc,
+remove the two enable variables from the jail's rc.conf manually.
+
 ## Reporting
 
 ```sh

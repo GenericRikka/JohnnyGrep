@@ -1,0 +1,27 @@
+#!/bin/sh
+# PROVIDE: johnnygrep_bot
+# REQUIRE: NETWORKING LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=johnnygrep_bot
+rcvar=${name}_enable
+
+load_rc_config "$name"
+: ${johnnygrep_bot_enable:=NO}
+
+pidfile="/var/run/${name}.pid"
+command=/usr/sbin/daemon
+required_files="/usr/local/etc/johnnygrep/config.toml /usr/local/libexec/johnnygrep/current/run.py"
+command_args="-cf -r -R 5 -S -T ${name} -P ${pidfile} -u johnnygrep /usr/local/libexec/johnnygrep/current/venv/bin/python /usr/local/libexec/johnnygrep/current/run.py bot"
+
+start_precmd=johnnygrep_bot_prestart
+johnnygrep_bot_prestart()
+{
+    if [ ! -s /usr/local/etc/johnnygrep/irc-password ]; then
+        warn "Set /usr/local/etc/johnnygrep/irc-password before starting."
+        return 1
+    fi
+}
+run_rc_command "$1"

@@ -1,0 +1,19 @@
+#!/bin/sh
+# PROVIDE: johnnygrep_web
+# REQUIRE: NETWORKING LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=johnnygrep_web
+rcvar=${name}_enable
+
+load_rc_config "$name"
+: ${johnnygrep_web_enable:=NO}
+
+pidfile="/var/run/${name}.pid"
+command=/usr/sbin/daemon
+required_files="/usr/local/etc/johnnygrep/config.toml /usr/local/libexec/johnnygrep/current/run.py"
+command_args="-cf -r -R 5 -S -T ${name} -P ${pidfile} -u johnnygrep /usr/local/libexec/johnnygrep/current/venv/bin/python /usr/local/libexec/johnnygrep/current/run.py web"
+
+run_rc_command "$1"
